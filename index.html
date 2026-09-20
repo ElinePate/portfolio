@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Eline Paté — Portfolio Marketing Digital & Développement commercial</title>
+<meta name="description" content="Portfolio d'Eline Paté, étudiante en marketing digital et développement commercial à la recherche d'une alternance. Études de marché, prospection et supports de communication.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1a1430;
+    --violet:#6c4bf5;
+    --violet-d:#4f2fd1;
+    --pink:#ff5fa2;
+    --coral:#ff7a59;
+    --amber:#ffb23e;
+    --mint:#2fd6b0;
+    --cream:#fff7f0;
+    --paper:#ffffff;
+    --muted:#6b6480;
+    --grad:linear-gradient(120deg,#6c4bf5 0%,#ff5fa2 55%,#ff7a59 100%);
+    --grad-soft:linear-gradient(120deg,#f3eaff 0%,#ffe9f3 55%,#fff0e8 100%);
+    --shadow:0 18px 50px -20px rgba(60,30,120,.45);
+    --radius:22px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Poppins',system-ui,sans-serif;
+    color:var(--ink);
+    background:var(--cream);
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.serif{font-family:'Fraunces',Georgia,serif}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+  .grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+
+  /* NAV */
+  header.nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(12px);background:rgba(255,247,240,.78);border-bottom:1px solid rgba(108,75,245,.10)}
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:68px}
+  .logo{font-family:'Fraunces',serif;font-weight:600;font-size:1.3rem;letter-spacing:.3px}
+  .logo b{font-weight:700}
+  .nav-links{display:flex;gap:28px;align-items:center}
+  .nav-links a{font-size:.93rem;font-weight:500;color:var(--ink);opacity:.8;transition:opacity .2s}
+  .nav-links a:hover{opacity:1}
+  .nav-cta{background:var(--grad);color:#fff!important;padding:9px 18px;border-radius:999px;font-weight:600;opacity:1!important;box-shadow:0 8px 20px -8px var(--violet)}
+  .burger{display:none;background:none;border:0;cursor:pointer;flex-direction:column;gap:5px}
+  .burger span{width:24px;height:2.5px;background:var(--ink);border-radius:2px}
+
+  /* HERO */
+  .hero{position:relative;padding:84px 0 70px;overflow:hidden}
+  .hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:50px;align-items:center}
+  .eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:.82rem;font-weight:600;letter-spacing:.5px;text-transform:uppercase;color:var(--violet-d);background:#fff;border:1px solid rgba(108,75,245,.18);padding:7px 15px;border-radius:999px;box-shadow:var(--shadow)}
+  .eyebrow .dot{width:8px;height:8px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 4px rgba(47,214,176,.25)}
+  .hero h1{font-size:clamp(2.6rem,6vw,4.3rem);line-height:1.04;margin:22px 0 18px;letter-spacing:-1px}
+  .hero p.lead{font-size:1.13rem;color:var(--muted);max-width:520px;margin-bottom:30px}
+  .hero-actions{display:flex;gap:14px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:9px;font-weight:600;padding:14px 26px;border-radius:999px;font-size:.97rem;transition:transform .2s,box-shadow .2s;cursor:pointer;border:0}
+  .btn-primary{background:var(--grad);color:#fff;box-shadow:0 14px 30px -12px var(--violet)}
+  .btn-primary:hover{transform:translateY(-3px)}
+  .btn-ghost{background:#fff;color:var(--ink);border:1.5px solid rgba(108,75,245,.22)}
+  .btn-ghost:hover{transform:translateY(-3px);border-color:var(--violet)}
+  .hero-meta{display:flex;gap:28px;margin-top:34px;flex-wrap:wrap}
+  .hero-meta div{display:flex;flex-direction:column}
+  .hero-meta b{font-family:'Fraunces',serif;font-size:1.55rem;line-height:1}
+  .hero-meta span{font-size:.82rem;color:var(--muted);margin-top:4px}
+
+  .hero-card{position:relative}
+  .avatar-stack{position:relative;width:100%;aspect-ratio:1/1;max-width:380px;margin:0 auto}
+  .avatar-stack .blob{position:absolute;inset:0;background:var(--grad);border-radius:42% 58% 58% 42%/48% 42% 58% 52%;filter:blur(2px);animation:morph 9s ease-in-out infinite}
+  @keyframes morph{0%,100%{border-radius:42% 58% 58% 42%/48% 42% 58% 52%}50%{border-radius:58% 42% 45% 55%/55% 58% 42% 45%}}
+  .avatar-stack .initials{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:'Fraunces',serif;font-weight:600;font-size:7rem;color:#fff;letter-spacing:-3px}
+  .float-chip{position:absolute;background:#fff;border-radius:16px;padding:11px 15px;box-shadow:var(--shadow);font-size:.82rem;font-weight:600;display:flex;align-items:center;gap:8px}
+  .float-chip .ic{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-size:1rem}
+  .chip-1{top:8%;left:-6%;animation:floaty 4s ease-in-out infinite}
+  .chip-2{bottom:14%;right:-8%;animation:floaty 5s ease-in-out infinite .6s}
+  .chip-3{bottom:-3%;left:14%;animation:floaty 4.6s ease-in-out infinite .3s}
+  @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+
+  .blob-bg{position:absolute;border-radius:50%;filter:blur(70px);opacity:.5;z-index:-1}
+  .blob-a{width:380px;height:380px;background:#ffd0e4;top:-120px;right:-80px}
+  .blob-b{width:320px;height:320px;background:#d9ccff;bottom:-140px;left:-100px}
+
+  /* SECTION SHELL */
+  section{padding:84px 0;position:relative}
+  .sec-head{text-align:center;max-width:680px;margin:0 auto 52px}
+  .sec-tag{font-size:.8rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--pink)}
+  .sec-head h2{font-size:clamp(2rem,4vw,2.9rem);margin:12px 0 14px;letter-spacing:-.5px}
+  .sec-head p{color:var(--muted);font-size:1.05rem}
+
+  /* ABOUT */
+  .about{background:var(--paper)}
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+  .about-text h3{font-size:1.6rem;margin-bottom:16px}
+  .about-text p{color:var(--muted);margin-bottom:16px}
+  .about-text p strong{color:var(--ink)}
+  .value-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .value{background:var(--grad-soft);border-radius:18px;padding:22px;border:1px solid rgba(108,75,245,.08)}
+  .value .ic{font-size:1.6rem;margin-bottom:8px;display:block}
+  .value h4{font-size:1.02rem;margin-bottom:5px}
+  .value p{font-size:.88rem;color:var(--muted);margin:0}
+
+  /* TIMELINE */
+  .timeline{position:relative;max-width:780px;margin:0 auto;padding-left:8px}
+  .timeline::before{content:"";position:absolute;left:14px;top:8px;bottom:8px;width:3px;background:linear-gradient(var(--violet),var(--pink),var(--coral));border-radius:3px}
+  .tl-item{position:relative;padding:0 0 34px 52px}
+  .tl-item:last-child{padding-bottom:0}
+  .tl-dot{position:absolute;left:5px;top:4px;width:22px;height:22px;border-radius:50%;background:#fff;border:4px solid var(--violet);box-shadow:0 0 0 4px rgba(108,75,245,.12)}
+  .tl-item:nth-child(2) .tl-dot{border-color:var(--pink)}
+  .tl-item:nth-child(3) .tl-dot{border-color:var(--coral)}
+  .tl-item:nth-child(4) .tl-dot{border-color:var(--amber)}
+  .tl-item:nth-child(5) .tl-dot{border-color:var(--mint)}
+  .tl-date{font-size:.78rem;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--violet-d)}
+  .tl-card{background:var(--paper);border:1px solid rgba(108,75,245,.10);border-radius:16px;padding:18px 20px;margin-top:8px;box-shadow:0 10px 30px -22px rgba(60,30,120,.5);transition:transform .2s}
+  .tl-card:hover{transform:translateX(5px)}
+  .tl-card h4{font-size:1.08rem}
+  .tl-card .place{font-size:.85rem;color:var(--pink);font-weight:600;margin-bottom:6px}
+  .tl-card p{font-size:.92rem;color:var(--muted);margin:0}
+
+  /* PROJECTS */
+  .projects{background:linear-gradient(180deg,#fff7f0,#f6efff)}
+  .proj{display:grid;grid-template-columns:1fr 1fr;gap:46px;align-items:center;margin-bottom:90px}
+  .proj:last-child{margin-bottom:0}
+  .proj.rev .proj-media{order:2}
+  .proj-tag{display:inline-block;font-size:.74rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:6px 13px;border-radius:999px;margin-bottom:14px}
+  .tag-edmond{background:#dff3ff;color:#1f7fb8}
+  .tag-cleome{background:#f1e6dc;color:#9b6b41}
+  .tag-market{background:#e3fbf3;color:#1d9d78}
+  .proj-info h3{font-size:1.9rem;letter-spacing:-.5px;margin-bottom:10px}
+  .proj-info>p{color:var(--muted);margin-bottom:18px}
+  .proj-role{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+  .proj-role span{font-size:.8rem;background:#fff;border:1px solid rgba(108,75,245,.16);padding:6px 12px;border-radius:999px;font-weight:500}
+  .proj-list{list-style:none;display:grid;gap:9px}
+  .proj-list li{font-size:.93rem;color:var(--ink);padding-left:26px;position:relative}
+  .proj-list li::before{content:"";position:absolute;left:0;top:8px;width:13px;height:13px;border-radius:50%;background:var(--grad)}
+  .proj-media{display:grid;gap:14px}
+  .proj-media.gallery-3{grid-template-columns:1fr 1fr}
+  .shot{border-radius:18px;overflow:hidden;background:#fff;box-shadow:var(--shadow);border:1px solid rgba(108,75,245,.08);transition:transform .3s}
+  .shot:hover{transform:translateY(-6px) scale(1.01)}
+  .shot img{width:100%;height:100%;object-fit:cover;display:block}
+  .shot.tall img{aspect-ratio:3/4}
+  .shot.wide{grid-column:1/-1}
+  .shot.wide img{aspect-ratio:16/9}
+  .shot.span2{grid-row:span 2}
+
+  /* SKILLS */
+  .skills{background:var(--paper)}
+  .skills-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .skill-card{border-radius:20px;padding:28px;background:var(--grad-soft);border:1px solid rgba(108,75,245,.10)}
+  .skill-card .ic{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font-size:1.4rem;background:#fff;box-shadow:var(--shadow);margin-bottom:16px}
+  .skill-card h4{font-size:1.15rem;margin-bottom:14px}
+  .pill-row{display:flex;flex-wrap:wrap;gap:8px}
+  .pill{font-size:.83rem;background:#fff;padding:7px 13px;border-radius:999px;font-weight:500;border:1px solid rgba(108,75,245,.12)}
+  .lang-bar{margin-top:6px}
+  .lang-bar .lang{display:flex;justify-content:space-between;font-size:.88rem;font-weight:600;margin:14px 0 6px}
+  .bar{height:8px;background:#fff;border-radius:999px;overflow:hidden}
+  .bar i{display:block;height:100%;background:var(--grad);border-radius:999px}
+
+  /* PERSPECTIVES */
+  .vision{background:linear-gradient(120deg,#2a1d54,#4f2fd1);color:#fff;border-radius:0}
+  .vision .sec-head h2{color:#fff}
+  .vision .sec-tag{color:var(--amber)}
+  .vision .sec-head p{color:rgba(255,255,255,.78)}
+  .vgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .vcard{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:28px;backdrop-filter:blur(6px)}
+  .vcard .num{font-family:'Fraunces',serif;font-size:2.2rem;background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;font-weight:600}
+  .vcard h4{font-size:1.2rem;margin:6px 0 10px}
+  .vcard p{color:rgba(255,255,255,.78);font-size:.93rem}
+
+  /* CONTACT */
+  .contact{background:var(--cream)}
+  .contact-card{background:var(--paper);border-radius:30px;box-shadow:var(--shadow);overflow:hidden;display:grid;grid-template-columns:1fr 1fr}
+  .contact-left{padding:50px 46px;background:var(--grad);color:#fff;position:relative;overflow:hidden}
+  .contact-left::after{content:"";position:absolute;width:220px;height:220px;background:rgba(255,255,255,.14);border-radius:50%;bottom:-90px;right:-60px}
+  .contact-left h3{font-size:2rem;margin-bottom:12px;position:relative}
+  .contact-left p{color:rgba(255,255,255,.85);position:relative;margin-bottom:28px}
+  .clist{position:relative;display:grid;gap:16px}
+  .clist a{display:flex;align-items:center;gap:14px;font-weight:500}
+  .clist .ic{width:42px;height:42px;border-radius:12px;background:rgba(255,255,255,.18);display:grid;place-items:center;font-size:1.1rem;flex-shrink:0}
+  .clist small{display:block;font-size:.74rem;opacity:.75;font-weight:400}
+  .contact-right{padding:50px 46px;display:flex;flex-direction:column;justify-content:center}
+  .contact-right h4{font-size:1.4rem;margin-bottom:10px}
+  .contact-right p{color:var(--muted);margin-bottom:24px}
+  .contact-right .btn-primary{width:fit-content}
+
+  footer{background:var(--ink);color:rgba(255,255,255,.7);text-align:center;padding:36px 0;font-size:.88rem}
+  footer b{color:#fff;font-family:'Fraunces',serif;font-weight:600}
+  footer .heart{color:var(--pink)}
+
+  /* REVEAL */
+  .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  /* RESPONSIVE */
+  @media(max-width:880px){
+    .nav-links{position:fixed;inset:68px 0 auto 0;background:var(--cream);flex-direction:column;padding:22px 24px;gap:18px;border-bottom:1px solid rgba(108,75,245,.12);transform:translateY(-130%);transition:transform .3s;align-items:flex-start}
+    .nav-links.open{transform:translateY(0)}
+    .burger{display:flex}
+    .hero .wrap,.about-grid,.proj,.proj.rev .proj-media,.contact-card{grid-template-columns:1fr}
+    .proj.rev .proj-media{order:0}
+    .hero-card{order:-1;max-width:300px;margin:0 auto}
+    .skills-grid,.vgrid{grid-template-columns:1fr}
+    .value-grid{grid-template-columns:1fr 1fr}
+  }
+  @media(max-width:520px){
+    .hero-meta{gap:18px}
+    .contact-left,.contact-right{padding:36px 26px}
+    .float-chip{font-size:.72rem}
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a href="#top" class="logo">Eline <b>Paté</b></a>
+    <nav class="nav-links" id="navlinks">
+      <a href="#about">À propos</a>
+      <a href="#parcours">Parcours</a>
+      <a href="#projets">Réalisations</a>
+      <a href="#competences">Compétences</a>
+      <a href="#contact" class="nav-cta">Me contacter</a>
+    </nav>
+    <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="blob-bg blob-a"></div>
+  <div class="blob-bg blob-b"></div>
+  <div class="wrap">
+    <div class="hero-text reveal">
+      <span class="eyebrow"><span class="dot"></span>Alternance recherchée · Rentrée 2026</span>
+      <h1>Marketing Digital<br>& <span class="grad-text">développement</span><br>commercial.</h1>
+      <p class="lead">Je m'appelle Eline. En Bachelor marketing digital, rigoureuse, curieuse et orientée résultats, j'aide les entreprises à comprendre leur marché, prospecter et développer leur activité.</p>
+      <div class="hero-actions">
+        <a href="#projets" class="btn btn-primary">Voir mes réalisations →</a>
+        <a href="#contact" class="btn btn-ghost">Travaillons ensemble</a>
+      </div>
+      <div class="hero-meta">
+        <div><b>8</b><span>expériences &amp; stages</span></div>
+        <div><b>2</b><span>missions à l'étranger</span></div>
+        <div><b>B2</b><span>anglais courant</span></div>
+      </div>
+    </div>
+    <div class="hero-card reveal">
+      <div class="avatar-stack">
+        <div class="blob"></div>
+        <img class="initials" src="teteeline.jpeg" alt="Photo d'Eline Paté" style="inset:6px;width:calc(100% - 12px);height:calc(100% - 12px);object-fit:cover;border-radius:42% 58% 58% 42%/48% 42% 58% 52%;font-size:0">
+        <div class="float-chip chip-1"><span class="ic" style="background:#ffe3ef">📈</span>Développement commercial</div>
+        <div class="float-chip chip-2"><span class="ic" style="background:#e3ecff">📊</span>Étude de marché</div>
+        <div class="float-chip chip-3"><span class="ic" style="background:#e3fbf3">🤝</span>Relation client</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-tag">À propos</span>
+      <h2>Le sens du commerce,<br>la rigueur de l'analyse</h2>
+      <p>Mon parcours en commerce international m'a appris à comprendre les marchés ; mon goût du terrain me pousse à transformer cette analyse en résultats concrets.</p>
+    </div>
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <h3>Bonjour, moi c'est Eline 👋</h3>
+        <p>J'ai 19 ans et j'ai obtenu mon <strong>BTS Commerce International à Bordeaux</strong>. Je suis désormais en <strong>Bachelor Développement Commercial et Marketing Digital</strong> à l'<strong>ISEG Bordeaux</strong>, en alternance.</p>
+        <p>Ce qui m'anime ? Comprendre un marché, structurer une démarche commerciale et donner de la visibilité à une marque. J'ai déjà mené une <strong>étude de marché à l'international</strong> pour Micasso Baby Club, fait de la <strong>prospection et de la génération de leads</strong>, et travaillé sur des supports de communication pour Edmond Bières et Atelier Cléome.</p>
+        <p>Je recherche une alternance en <strong>gestion de projet, développement commercial et marketing digital</strong>, sur un rythme d'un lundi à l'école et le reste de la semaine en entreprise, toute l'année.</p>
+      </div>
+      <div class="value-grid reveal">
+        <div class="value"><span class="ic">📈</span><h4>Développement commercial</h4><p>Prospection, négociation, génération de leads.</p></div>
+        <div class="value"><span class="ic">📊</span><h4>Analyse &amp; data</h4><p>Études de marché, performance, Excel, veille.</p></div>
+        <div class="value"><span class="ic">🤝</span><h4>Relation client</h4><p>Accueil, conseil, vente et fidélisation.</p></div>
+        <div class="value"><span class="ic">🌍</span><h4>International</h4><p>2 missions à l'étranger, anglais B2.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PARCOURS -->
+<section id="parcours">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-tag">Parcours</span>
+      <h2>Des expériences qui forgent</h2>
+      <p>Du stand de salon professionnel à Paris jusqu'aux missions internationales, chaque étape a renforcé mon sens du marketing digital et du développement commercial.</p>
+    </div>
+    <div class="timeline">
+      <div class="tl-item reveal">
+        <div class="tl-dot"></div>
+        <div class="tl-date">Février 2026 · Espagne (en distanciel)</div>
+        <div class="tl-card">
+          <h4>Micasso Baby Club — Développement commercial international</h4>
+          <div class="place">Étude de marché &amp; stratégie</div>
+          <p>Pour cette société espagnole, en distanciel depuis la France : réalisation d'une étude de marché, analyse de données, identification d'opportunités commerciales et tableaux de suivi Excel pour soutenir le développement à l'international.</p>
+        </div>
+      </div>
+      <div class="tl-item reveal">
+        <div class="tl-dot"></div>
+        <div class="tl-date">Nov. – Déc. 2025 · Bordeaux</div>
+        <div class="tl-card">
+          <h4>Emily's Pillow — Assistante logistique &amp; prospection</h4>
+          <div class="place">Logistique &amp; sourcing</div>
+          <p>Suivi des commandes et coordination logistique, prospection et prise de contact avec des fournisseurs et partenaires internationaux, outils digitaux de suivi.</p>
+        </div>
+      </div>
+      <div class="tl-item reveal">
+        <div class="tl-dot"></div>
+        <div class="tl-date">Mai – Juil. 2025 · Larnaca, Chypre</div>
+        <div class="tl-card">
+          <h4>METRO Food Trading — Chargée de mission RH &amp; Management</h4>
+          <div class="place">E-commerce &amp; data</div>
+          <p>Participation à la mise en place d'un site e-commerce, fiabilisation des bases de données commerciales, missions RH et coordination avec des équipes internationales.</p>
+        </div>
+      </div>
+      <div class="tl-item reveal">
+        <div class="tl-dot"></div>
+        <div class="tl-date">Oct. 2024 – Mars 2025 · Porto, Portugal</div>
+        <div class="tl-card">
+          <h4>Projet Erasmus — Marketing Digital &amp; communication digitale</h4>
+          <div class="place">Projet international</div>
+          <p>Projet international avec une entreprise partenaire : contribution au développement marketing digital et à la communication digitale, en équipe multiculturelle.</p>
+        </div>
+      </div>
+      <div class="tl-item reveal">
+        <div class="tl-dot"></div>
+        <div class="tl-date">Octobre 2024 · SIAL Paris</div>
+        <div class="tl-card">
+          <h4>Edmond Bière sans alcool — Assistante prospection</h4>
+          <div class="place">Salon international de l'alimentation</div>
+          <p>Accueil et interaction directe avec les clients sur stand, promotion des produits et génération de leads, contribution à la visibilité de la marque lors d'un événement international.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJETS -->
+<section class="projects" id="projets">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-tag">Réalisations</span>
+      <h2>Mon travail en action</h2>
+      <p>Des projets concrets, du développement commercial aux supports de communication.</p>
+    </div>
+
+    <!-- Micasso / étude de marché -->
+    <div class="proj reveal">
+      <div class="proj-info">
+        <span class="proj-tag tag-market">Développement commercial · Analyse</span>
+        <h3>Étude de marché internationale</h3>
+        <p>Pour Micasso Baby Club, société basée en Espagne (mission menée en distanciel depuis la France), j'ai réalisé une étude de marché destinée à soutenir son développement à l'international.</p>
+        <div class="proj-role">
+          <span>📊 Étude de marché</span>
+          <span>📈 Excel</span>
+          <span>🔎 Analyse de données</span>
+          <span>🎯 Opportunités commerciales</span>
+        </div>
+        <ul class="proj-list">
+          <li>Analyse de la concurrence et identification d'opportunités à l'export.</li>
+          <li>Tableaux de suivi Excel pour structurer et fiabiliser les informations.</li>
+          <li>Contribution à la réflexion stratégique de développement.</li>
+        </ul>
+      </div>
+      <div class="proj-media">
+        <div class="shot wide" style="display:grid;place-items:center;background:var(--grad-soft);min-height:240px">
+          <div style="text-align:center;padding:30px">
+            <div style="font-size:3rem">📊🗺️</div>
+            <p style="font-family:'Fraunces',serif;font-size:1.3rem;margin-top:10px">Données &amp; analyse<br>au service de l'export</p>
+            <p style="color:var(--muted);font-size:.9rem;margin-top:8px">Excel · Étude de marché · Veille</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Edmond -->
+    <div class="proj rev reveal">
+      <div class="proj-media gallery-3">
+        <div class="shot span2"><img src="edmond-cat1.png" alt="Catalogue produit Edmond Bières — pages IPA et Blonde"></div>
+        <div class="shot"><img src="edmond-cdv1.png" alt="Carte de visite Edmond Bières — recto"></div>
+        <div class="shot"><img src="edmond-cdv2.png" alt="Carte de visite Edmond Bières — verso"></div>
+        <div class="shot wide"><img src="edmond-cat2.png" alt="Catalogue produit Edmond Bières — pages Blanche et Ambrée"></div>
+      </div>
+      <div class="proj-info">
+        <span class="proj-tag tag-edmond">Supports commerciaux · Édition</span>
+        <h3>Edmond Bières sans alcool</h3>
+        <p>Dans le prolongement de ma mission de prospection au salon SIAL de Paris, j'ai travaillé sur des supports de communication de la marque : catalogue produit et carte de visite, pensés pour valoriser la gamme et appuyer la démarche commerciale.</p>
+        <div class="proj-role">
+          <span>📘 Catalogue produit</span>
+          <span>💳 Carte de visite</span>
+          <span>🗣️ Prospection / leads</span>
+          <span>🎯 Mise en valeur produit</span>
+        </div>
+        <ul class="proj-list">
+          <li>Catalogue présentant 4 références (IPA, Blonde, Blanche, Ambrée), clair et appétissant.</li>
+          <li>Carte de visite professionnelle, cohérente avec l'univers de la marque.</li>
+          <li>Supports pensés pour le terrain et la génération de leads.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Cleome -->
+    <div class="proj reveal">
+      <div class="proj-info">
+        <span class="proj-tag tag-cleome">Catalogue · Mise en page</span>
+        <h3>Atelier Cléome</h3>
+        <p>Un catalogue de luminaires haut de gamme à l'esthétique minimaliste et chaleureuse. Travail de mise en page soigné et fiches produits structurées pour mettre en valeur une gamme d'exception fabriquée en France.</p>
+        <div class="proj-role">
+          <span>📐 Mise en page éditoriale</span>
+          <span>🛋️ Fiches produits</span>
+          <span>🎯 Valorisation de gamme</span>
+        </div>
+        <ul class="proj-list">
+          <li>Présentation élégante autour d'une palette terracotta.</li>
+          <li>Fiches produits structurées : nom, description, prix, nuancier.</li>
+          <li>Positionnement « patrimoine vivant » premium et raffiné.</li>
+        </ul>
+      </div>
+      <div class="proj-media gallery-3">
+        <div class="shot tall span2"><img src="cleome-cover.png" alt="Couverture du catalogue Atelier Cléome"></div>
+        <div class="shot tall"><img src="cleome-cat.png" alt="Pages produits luminaires Atelier Cléome"></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- COMPETENCES -->
+<section class="skills" id="competences">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-tag">Compétences</span>
+      <h2>Ma boîte à outils</h2>
+      <p>Un mélange de savoir-faire commerciaux, analytiques et humains.</p>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-card reveal">
+        <span class="ic">📈</span>
+        <h4>Commerce &amp; développement</h4>
+        <div class="pill-row">
+          <span class="pill">Prospection</span>
+          <span class="pill">Négociation</span>
+          <span class="pill">Relation client</span>
+          <span class="pill">Vente</span>
+          <span class="pill">Génération de leads</span>
+        </div>
+      </div>
+      <div class="skill-card reveal">
+        <span class="ic">📊</span>
+        <h4>Analyse &amp; gestion</h4>
+        <div class="pill-row">
+          <span class="pill">Excel</span>
+          <span class="pill">Étude de marché</span>
+          <span class="pill">Analyse de performance</span>
+          <span class="pill">Gestion de projet</span>
+          <span class="pill">Veille</span>
+        </div>
+      </div>
+      <div class="skill-card reveal">
+        <span class="ic">💡</span>
+        <h4>Savoir-être</h4>
+        <div class="pill-row">
+          <span class="pill">Autonomie</span>
+          <span class="pill">Adaptabilité</span>
+          <span class="pill">Écoute active</span>
+          <span class="pill">Esprit d'équipe</span>
+          <span class="pill">Sens de l'organisation</span>
+        </div>
+      </div>
+      <div class="skill-card reveal" style="grid-column:span 3;background:var(--paper);border:1px solid rgba(108,75,245,.12)">
+        <h4 style="margin-bottom:4px">🗣️ Langues</h4>
+        <div class="lang-bar">
+          <div class="lang"><span>Français</span><span>Langue maternelle</span></div>
+          <div class="bar"><i style="width:100%"></i></div>
+          <div class="lang"><span>Anglais</span><span>B2 · Courant</span></div>
+          <div class="bar"><i style="width:75%"></i></div>
+          <div class="lang"><span>Espagnol</span><span>A2 · Intermédiaire</span></div>
+          <div class="bar"><i style="width:40%"></i></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VISION -->
+<section class="vision">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-tag">Perspectives</span>
+      <h2>Ce que je recherche</h2>
+      <p>Une alternance où apprendre vite et contribuer concrètement, dès la rentrée 2026.</p>
+    </div>
+    <div class="vgrid">
+      <div class="vcard reveal">
+        <div class="num">01</div>
+        <h4>Une alternance formatrice</h4>
+        <p>Rejoindre une équipe marketing digital / commerciale pour monter en compétences sur des projets réels, avec un rythme d'un lundi à l'école et le reste de la semaine en entreprise, toute l'année.</p>
+      </div>
+      <div class="vcard reveal">
+        <div class="num">02</div>
+        <h4>Des résultats concrets</h4>
+        <p>Contribuer dès les premières semaines : prospection, supports, analyse de performance. J'aime apprendre en faisant et viser l'efficacité.</p>
+      </div>
+      <div class="vcard reveal">
+        <div class="num">03</div>
+        <h4>Grandir avec vous</h4>
+        <p>M'investir sur la durée dans une entreprise où ma rigueur et mon sens du client ont de la valeur, et où je peux évoluer.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="contact-card reveal">
+      <div class="contact-left">
+        <h3>Discutons !</h3>
+        <p>Un projet, une alternance, une question ? Je réponds avec plaisir.</p>
+        <div class="clist">
+          <a href="mailto:elinepate06@gmail.com">
+            <span class="ic">✉️</span>
+            <span>elinepate06@gmail.com<small>Email</small></span>
+          </a>
+          <a href="tel:+33767240373">
+            <span class="ic">📞</span>
+            <span>07 67 24 03 73<small>Téléphone</small></span>
+          </a>
+          <a href="#top">
+            <span class="ic">📍</span>
+            <span>Villenave-d'Ornon, près de Bordeaux<small>Permis B · véhiculée</small></span>
+          </a>
+        </div>
+      </div>
+      <div class="contact-right">
+        <h4>Prête à rejoindre votre équipe</h4>
+        <p>Étudiante en Bachelor marketing digital et développement commercial, je recherche une alternance pour la rentrée 2026 (rythme : le lundi à l'école, le reste de la semaine en entreprise, toute l'année). N'hésitez pas à me contacter pour échanger.</p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap">
+          <a href="mailto:elinepate06@gmail.com?subject=Opportunité%20d'alternance" class="btn btn-primary">Envoyer un message →</a>
+          <a href="CV-Eline-Pate.pdf" download class="btn btn-ghost">⬇ Télécharger mon CV</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>Portfolio de <b>Eline Paté</b> — Marketing Digital &amp; développement commercial</p>
+    <p style="margin-top:6px;opacity:.7">Conçu avec <span class="heart">&#9829;</span> · 2026</p>
+  </div>
+</footer>
+
+<script>
+  // Menu mobile
+  const burger=document.getElementById('burger');
+  const links=document.getElementById('navlinks');
+  burger.addEventListener('click',()=>links.classList.toggle('open'));
+  links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>links.classList.remove('open')));
+
+  // Reveal on scroll
+  const io=new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});
+  },{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
